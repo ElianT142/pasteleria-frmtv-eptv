@@ -54,6 +54,6 @@ def registro(request):
     form = RegistroForm(request.POST or None)
     if request.method == 'POST' and form.is_valid():
         form.save()
-        messages.success(request, 'Cuenta creada correctamente.')
-        return redirect('index')
+        messages.success(request, 'Cuenta creada. Ya puedes iniciar sesión.')
+        return redirect('login')
     return render(request, 'registro.html', {'form': form})
