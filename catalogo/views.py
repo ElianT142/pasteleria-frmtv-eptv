@@ -1,6 +1,6 @@
 from django.shortcuts import redirect, render
 from catalogo.models import linea, producto, encargo
-from catalogo.forms import EncargoForm
+from catalogo.forms import EncargoForm, RegistroForm
 import datetime
 from django.db import transaction
 from django.contrib import messages
@@ -49,3 +49,11 @@ def encargar(request, id):
         return redirect('boleta', codigo=enc.codigo)
 
     return render(request, 'encargar.html', {'producto': prod, 'form': form})
+
+def registro(request):
+    form = RegistroForm(request.POST or None)
+    if request.method == 'POST' and form.is_valid():
+        form.save()
+        messages.success(request, 'Cuenta creada correctamente.')
+        return redirect('index')
+    return render(request, 'registro.html', {'form': form})

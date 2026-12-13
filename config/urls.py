@@ -23,7 +23,8 @@ from django.views.static import serve
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', views.index),
+    path('', views.index, name='index'),
+    path('registro/', views.registro, name='registro'),
     path('encargar/<int:id>/', views.encargar, name='encargar'),
     path('boleta/<str:codigo>/', views.boleta, name='boleta'),
     path('producto/<int:id>/', views.detalle, name='detalle'),
