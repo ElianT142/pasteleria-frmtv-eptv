@@ -1,11 +1,10 @@
 from django.shortcuts import redirect, render
 from catalogo.models import linea, producto, encargo
 from catalogo.forms import EncargoForm, RegistroForm
-import datetime
-from django.db import transaction
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
-
+from django.core.exceptions import ValidationError
+from catalogo.servicios import crear_encargo
 # Create your views here.
 
 from django.shortcuts import render, redirect, get_object_or_404
@@ -49,18 +48,17 @@ def encargar(request, id):
 
     form = EncargoForm(request.POST or None, producto=prod)
     if request.method == 'POST' and form.is_valid():
-        with transaction.atomic():
-            enc = form.save(commit=False)
-            enc.producto = prod
-            enc.usuario = request.user
-            enc.save()
-            prod.stock_dia -= enc.cantidad
-            prod.save(update_fields=['stock_dia'])
+        try:
+            enc = crear_encargo(request.user, prod,
+                                form.cleaned_data['cantidad'],
+                                form.cleaned_data['fecha_retiro'])
+        except ValidationError as error:
+            form.add_error('cantidad', error)
+        else:
             messages.success(request, f'Encargo registrado. Tu código es {enc.codigo}.')
-        return redirect('boleta', codigo=enc.codigo)
+            return redirect('boleta', codigo=enc.codigo)
 
     return render(request, 'encargar.html', {'producto': prod, 'form': form})
-
 def registro(request):
     form = RegistroForm(request.POST or None)
     if request.method == 'POST' and form.is_valid():

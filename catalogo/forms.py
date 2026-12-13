@@ -1,8 +1,8 @@
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import User
-from django.utils import timezone
 from catalogo.models import encargo
+from catalogo.servicios import validar_cantidad, validar_fecha_retiro
 
 class EncargoForm(forms.ModelForm):
     class Meta:
@@ -18,17 +18,12 @@ class EncargoForm(forms.ModelForm):
 
     def clean_fecha_retiro(self):
         fecha = self.cleaned_data['fecha_retiro']
-        if fecha < timezone.localdate():
-            raise forms.ValidationError('La fecha de retiro no puede ser anterior a hoy.')
+        validar_fecha_retiro(fecha)
         return fecha
 
     def clean_cantidad(self):
         cantidad = self.cleaned_data['cantidad']
-        if not 1 <= cantidad <= 3:
-            raise forms.ValidationError('La cantidad debe estar entre 1 y 3.')
-        if self.producto and cantidad > self.producto.stock_dia:
-            raise forms.ValidationError(
-                f'Solo quedan {self.producto.stock_dia} unidades disponibles.')
+        validar_cantidad(self.producto, cantidad)
         return cantidad
 
 class RegistroForm(UserCreationForm):
