@@ -7,7 +7,7 @@ from catalogo.models import encargo
 class EncargoForm(forms.ModelForm):
     class Meta:
         model = encargo
-        fields = ['nombre', 'correo', 'fecha_retiro', 'cantidad']
+        fields = ['fecha_retiro', 'cantidad']
         widgets = {'fecha_retiro': forms.DateInput(attrs={'type': 'date'})}
 
     def __init__(self, *args, producto=None, **kwargs):

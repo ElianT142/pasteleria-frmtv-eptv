@@ -4,6 +4,7 @@ from catalogo.forms import EncargoForm, RegistroForm
 import datetime
 from django.db import transaction
 from django.contrib import messages
+from django.contrib.auth.decorators import login_required
 
 # Create your views here.
 
@@ -32,6 +33,8 @@ def boleta(request, codigo):
     venta = get_object_or_404(encargo, codigo=codigo)
     return render(request, 'boleta.html', {'venta': venta})
 
+
+@login_required
 def encargar(request, id):
     prod = get_object_or_404(producto, id=id, disponibilidad=True)
     if prod.agotado:
@@ -42,6 +45,7 @@ def encargar(request, id):
         with transaction.atomic():
             enc = form.save(commit=False)
             enc.producto = prod
+            enc.usuario = request.user
             enc.save()
             prod.stock_dia -= enc.cantidad
             prod.save(update_fields=['stock_dia'])

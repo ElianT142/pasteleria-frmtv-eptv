@@ -1,6 +1,7 @@
 from django.db import models
 from django.utils import timezone
 import uuid
+from django.conf import settings
 
 # Create your models here.
 class linea(models.Model):
@@ -31,8 +32,7 @@ class producto(models.Model):
         return self.stock_dia == 0
   
 class encargo(models.Model):
-    nombre = models.CharField(max_length=100)
-    correo = models.EmailField(max_length=100)
+    usuario = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='encargos')
     fecha_encargo = models.DateTimeField(auto_now_add=True)
     cantidad = models.PositiveSmallIntegerField()
     fecha_retiro = models.DateField()
@@ -51,6 +51,14 @@ class encargo(models.Model):
     @property
     def total(self):
         return self.cantidad * self.producto.precio
+
+    @property
+    def nombre(self):
+        return self.usuario.get_full_name() or self.usuario.username
+
+    @property
+    def correo(self):
+        return self.usuario.email
 
     def __str__(self):
         return f'{self.codigo} - {self.nombre}'
