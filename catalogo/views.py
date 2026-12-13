@@ -29,9 +29,16 @@ def index(request):
         'linea_sel': linea_id,
     })
 
+@login_required
 def boleta(request, codigo):
-    venta = get_object_or_404(encargo, codigo=codigo)
+    venta = get_object_or_404(encargo, codigo=codigo, usuario=request.user)
     return render(request, 'boleta.html', {'venta': venta})
+
+
+@login_required
+def mis_encargos(request):
+    encargos = encargo.objects.filter(usuario=request.user).select_related('producto')
+    return render(request, 'mis_encargos.html', {'encargos': encargos})
 
 
 @login_required

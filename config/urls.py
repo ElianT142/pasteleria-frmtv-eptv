@@ -13,7 +13,7 @@ urlpatterns = [
     path('encargar/<int:id>/', views.encargar, name='encargar'),
     path('boleta/<str:codigo>/', views.boleta, name='boleta'),
     path('producto/<int:id>/', views.detalle, name='detalle'),
-        path('login/', auth_views.LoginView.as_view(), name='login'),
+    path('mis-encargos/', views.mis_encargos, name='mis_encargos'),path('login/', auth_views.LoginView.as_view(), name='login'),
     path('logout/', auth_views.LogoutView.as_view(), name='logout'),
 ]
 

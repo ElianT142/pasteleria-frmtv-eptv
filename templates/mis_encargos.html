@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% load formato %}
+{% block titulo %}Mis encargos{% endblock %}
+{% block contenido %}
+<h1 class="fs-3">Mis encargos</h1>
+<table class="table table-striped">
+  <thead>
+    <tr><th>Código</th><th>Producto</th><th>Cantidad</th><th>Fecha de retiro</th><th>Total</th></tr>
+  </thead>
+  <tbody>
+    {% for e in encargos %}
+    <tr>
+      <td><a href="{% url 'boleta' e.codigo %}">{{ e.codigo }}</a></td>
+      <td>{{ e.producto }}</td>
+      <td>{{ e.cantidad }}</td>
+      <td>{{ e.fecha_retiro|date:'d/m/Y' }}</td>
+      <td>{{ e.total|clp }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="5" class="text-center">Todavía no tienes encargos.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
