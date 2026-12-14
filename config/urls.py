@@ -11,7 +11,8 @@ from catalogo.api import LineaViewSet, ProductoViewSet
 
 router = DefaultRouter()
 router.register('lineas', LineaViewSet)
-router.register('productos', ProductoViewSet)
+router.register('productos', ProductoViewSet, basename='producto')
+
 
 urlpatterns = [
     path('admin/', admin.site.urls),

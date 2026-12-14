@@ -14,5 +14,15 @@ class LineaViewSet(mixins.ListModelMixin,
 class ProductoViewSet(mixins.ListModelMixin,
                       mixins.RetrieveModelMixin,
                       viewsets.GenericViewSet):
-    queryset = producto.objects.filter(disponibilidad=True).select_related('linea')
     serializer_class = ProductoSerializer
+
+    def get_queryset(self):
+        productos = producto.objects.filter(disponibilidad=True).select_related('linea')
+        if self.action == 'list':
+            linea_id = self.request.query_params.get('linea', '')
+            if linea_id.isdigit():
+                productos = productos.filter(linea_id=linea_id)
+            buscar = self.request.query_params.get('buscar', '').strip()
+            if buscar:
+                productos = productos.filter(nombre__icontains=buscar)
+        return productos
