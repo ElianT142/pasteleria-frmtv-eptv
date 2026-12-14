@@ -5,6 +5,13 @@ from catalogo import views
 from django.conf import settings
 from django.views.static import serve
 from django.contrib.auth import views as auth_views
+from django.urls import include, path
+from rest_framework.routers import DefaultRouter
+from catalogo.api import LineaViewSet, ProductoViewSet
+
+router = DefaultRouter()
+router.register('lineas', LineaViewSet)
+router.register('productos', ProductoViewSet)
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -15,6 +22,7 @@ urlpatterns = [
     path('producto/<int:id>/', views.detalle, name='detalle'),
     path('mis-encargos/', views.mis_encargos, name='mis_encargos'),path('login/', auth_views.LoginView.as_view(), name='login'),
     path('logout/', auth_views.LogoutView.as_view(), name='logout'),
+    path('api/', include(router.urls)),
 ]
 
 if settings.DEBUG:
