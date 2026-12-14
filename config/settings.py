@@ -13,6 +13,7 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 import os
 from pathlib import Path
 from datetime import timedelta
+from django.core.exceptions import ImproperlyConfigured
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -22,11 +23,17 @@ STATIC_DIR = os.path.join(BASE_DIR, 'static')
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-z*_$4b+8-nny9equzwn=k$gc2k2_2z$!!oadlz9v^efw0o2enz'
+# Configuración que cambia entre tu computador y el servidor: se lee de variables de entorno.
+# En tu computador no necesitas definir nada: DEBUG queda activo y se usa una clave de desarrollo.
+# En el servidor se define DJANGO_DEBUG=0 y una DJANGO_SECRET_KEY propia.
+DEBUG = os.environ.get('DJANGO_DEBUG', '1') == '1'
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY')
+if not SECRET_KEY:
+    if DEBUG:
+        SECRET_KEY = 'django-insecure-solo-para-desarrollo-local'
+    else:
+        raise ImproperlyConfigured('Falta la variable de entorno DJANGO_SECRET_KEY.')
 
 ALLOWED_HOSTS = []
 
