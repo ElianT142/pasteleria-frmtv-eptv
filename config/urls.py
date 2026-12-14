@@ -9,11 +9,12 @@ from django.urls import include, path
 from rest_framework.routers import DefaultRouter
 from catalogo.api import LineaViewSet, ProductoViewSet
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
+from catalogo.api import EncargoViewSet, LineaViewSet, ProductoViewSet
 
 router = DefaultRouter()
 router.register('lineas', LineaViewSet)
 router.register('productos', ProductoViewSet, basename='producto')
-
+router.register('encargos', EncargoViewSet, basename='encargo')
 
 urlpatterns = [
     path('admin/', admin.site.urls),
