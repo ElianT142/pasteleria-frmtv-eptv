@@ -8,6 +8,7 @@ from django.contrib.auth import views as auth_views
 from django.urls import include, path
 from rest_framework.routers import DefaultRouter
 from catalogo.api import LineaViewSet, ProductoViewSet
+from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 
 router = DefaultRouter()
 router.register('lineas', LineaViewSet)
@@ -24,6 +25,8 @@ urlpatterns = [
     path('mis-encargos/', views.mis_encargos, name='mis_encargos'),path('login/', auth_views.LoginView.as_view(), name='login'),
     path('logout/', auth_views.LogoutView.as_view(), name='logout'),
     path('api/', include(router.urls)),
+    path('api/token/', TokenObtainPairView.as_view(), name='token_obtener'),
+    path('api/token/refresh/', TokenRefreshView.as_view(), name='token_renovar'),
 ]
 
 if settings.DEBUG:
