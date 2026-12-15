@@ -1,3 +1,5 @@
+## ES03
+
 # Uso de IA
 Declaro que usé herramientas de IA como apoyo durante el desarrollo.
 
@@ -18,3 +20,18 @@ Declaro que usé herramientas de IA como apoyo durante el desarrollo.
 - Realicé todos los cambios en el panel de administración y las verificaciones de la página.
 - Del commit 7 al 16 apliqué, probé y adapté a mi código base, el código sugerido por Claude.
 - Revisé cada funcionalidad en el navegador antes de hacer commit.
+
+## ES04 Taller final
+
+### Claude
+- Para qué lo usé: revisar mi repositorio contra el enunciado y la rúbrica del taller; obtener un plan de commits con código base y explicaciones sobre cuentas de usuario, API con Django REST Framework, autenticación JWT, variables de entorno y publicación en Render; y diagnosticar errores que me aparecieron (entorno virtual, archivo de dependencias, comillas en PowerShell y configuración del servicio).
+- En qué partes: models.py, forms.py, views.py, admin.py, urls.py, serializers.py, api.py, servicios.py, tests.py, settings.py, las plantillas, requirements.txt, el README y este archivo.
+
+### Google AI Mode
+- (Completa solo si lo usaste en el taller: para qué y en qué partes. Si no, borra esta sección.)
+
+### Lo que hice yo
+- Apliqué y probé cada commit del taller en mi computador.
+- Probé las rutas de la API con el navegador y con PowerShell.
+- Creé el servicio en Render, configuré el comando de construcción, el de inicio y las variables de entorno, y verifiqué el sitio publicado.
+- Reviso el código para poder explicarlo en la revisión presencial.
