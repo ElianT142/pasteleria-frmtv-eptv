@@ -24,11 +24,9 @@ Declaro que usé herramientas de IA como apoyo durante el desarrollo.
 ## ES04 Taller final
 
 ### Claude
-- Para qué lo usé: revisar mi repositorio contra el enunciado y la rúbrica del taller; obtener un plan de commits con código base y explicaciones sobre cuentas de usuario, API con Django REST Framework, autenticación JWT, variables de entorno y publicación en Render; y diagnosticar errores que me aparecieron (entorno virtual, archivo de dependencias, comillas en PowerShell y configuración del servicio).
-- En qué partes: models.py, forms.py, views.py, admin.py, urls.py, serializers.py, api.py, servicios.py, tests.py, settings.py, las plantillas, requirements.txt, el README y este archivo.
+- Para qué lo usé: revisar mi repositorio contra el enunciado y la rúbrica del taller; obtener un plan de commits, explicaciones sobre cuentas de usuario, API con Django REST Framework, autenticación JWT, variables de entorno y publicación en Render; y diagnosticar errores que me aparecieron (entorno virtual, archivo de dependencias, comillas en PowerShell y configuración del servicio).
+- En qué partes: models.py (class encargo), forms.py, views.py, admin.py, urls.py, serializers.py, api.py, servicios.py, tests.py, settings.py .
 
-### Google AI Mode
-- (Completa solo si lo usaste en el taller: para qué y en qué partes. Si no, borra esta sección.)
 
 ### Lo que hice yo
 - Apliqué y probé cada commit del taller en mi computador.
