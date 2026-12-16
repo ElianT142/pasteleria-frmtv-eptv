@@ -90,10 +90,14 @@ WSGI_APPLICATION = 'config.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
+# Carpeta donde viven la base de datos y las fotos subidas.
+# En Railway es el volumen persistente (RAILWAY_VOLUME_MOUNT_PATH); en tu computador, la carpeta del proyecto.
+DATOS_DIR = Path(os.environ.get('RAILWAY_VOLUME_MOUNT_PATH', BASE_DIR))
+
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'NAME': DATOS_DIR / 'db.sqlite3',
     }
 }
 
@@ -140,7 +144,7 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 
 MEDIA_URL = '/media/'
-MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
+MEDIA_ROOT = DATOS_DIR / 'media'
 
 
 LOGIN_URL = 'login'
